@@ -192,12 +192,14 @@ FMI2_Export fmi2Component fmi2Instantiate(fmi2String instanceName, fmi2Type fmuT
         }
 
         /* Instantiate the internal FMU with its own model identifier, GUID
-         * and resource location. */
+         * and resource location.  The ME FMU's resource directory is the
+         * nested resources/ directory under its own root, and FMI runtimes
+         * (OpenModelica >= 1.28) require a file: URI here. */
         char inner_res[MAX_RESOURCE_PATH];
         if (res_root[0] == '\0') {
-            snprintf(inner_res, sizeof(inner_res), "resources/%s", "src");
+            snprintf(inner_res, sizeof(inner_res), "file:resources/%s/resources", "src");
         } else {
-            snprintf(inner_res, sizeof(inner_res), "%s/resources/%s", res_root, "src");
+            snprintf(inner_res, sizeof(inner_res), "file://%s/resources/%s/resources", res_root, "src");
         }
         fmu->component = fmu->instantiateME(
             fmu->instance_name,
@@ -326,12 +328,14 @@ FMI2_Export fmi2Component fmi2Instantiate(fmi2String instanceName, fmi2Type fmuT
         }
 
         /* Instantiate the internal FMU with its own model identifier, GUID
-         * and resource location. */
+         * and resource location.  The ME FMU's resource directory is the
+         * nested resources/ directory under its own root, and FMI runtimes
+         * (OpenModelica >= 1.28) require a file: URI here. */
         char inner_res[MAX_RESOURCE_PATH];
         if (res_root[0] == '\0') {
-            snprintf(inner_res, sizeof(inner_res), "resources/%s", "tgt");
+            snprintf(inner_res, sizeof(inner_res), "file:resources/%s/resources", "tgt");
         } else {
-            snprintf(inner_res, sizeof(inner_res), "%s/resources/%s", res_root, "tgt");
+            snprintf(inner_res, sizeof(inner_res), "file://%s/resources/%s/resources", res_root, "tgt");
         }
         fmu->component = fmu->instantiateME(
             fmu->instance_name,

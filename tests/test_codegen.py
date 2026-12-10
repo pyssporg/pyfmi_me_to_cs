@@ -470,6 +470,12 @@ class TestFmiInterfaceCodegen:
         assert "src_model.so" in content
         assert "tgt_model.so" in content
 
+    def test_internal_fmu_resource_location_is_file_uri(self, sample_spec, full_type_mapping):
+        """The inner ME FMU resource location is a file: URI into its nested resources/."""
+        content = generate_fmi_interface_impl(sample_spec, full_type_mapping)
+        assert '"file://%s/resources/%s/resources", res_root' in content
+        assert '"file:resources/%s/resources"' in content
+
     def test_generated_output_unchanged(self, sample_spec, full_type_mapping):
         """IMP-020/IMP-021: Generated C output must remain byte-identical."""
         import pathlib

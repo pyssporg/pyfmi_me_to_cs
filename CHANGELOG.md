@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Pass a `file:` URI as the internal ME FMU's `fmuResourceLocation` and point
+  it at the nested `resources` directory. OpenModelica >= 1.28 loads
+  `resources/integrator_init.bin` at `fmi2Instantiate` and rejects a plain
+  path or a location one level too high, so the packaged CS FMU failed to
+  instantiate on the newer runtime.
+
 ## [0.1.3] - 2026-12-10
 
 ### Changed

@@ -257,12 +257,14 @@ def generate_fmi_interface_impl(spec: PackageSpec, mapping: MappingTable) -> str
         }}
 
         /* Instantiate the internal FMU with its own model identifier, GUID
-         * and resource location. */
+         * and resource location.  The ME FMU's resource directory is the
+         * nested resources/ directory under its own root, and FMI runtimes
+         * (OpenModelica >= 1.28) require a file: URI here. */
         char inner_res[MAX_RESOURCE_PATH];
         if (res_root[0] == '\\0') {{
-            snprintf(inner_res, sizeof(inner_res), "resources/%s", "{fmu_id}");
+            snprintf(inner_res, sizeof(inner_res), "file:resources/%s/resources", "{fmu_id}");
         }} else {{
-            snprintf(inner_res, sizeof(inner_res), "%s/resources/%s", res_root, "{fmu_id}");
+            snprintf(inner_res, sizeof(inner_res), "file://%s/resources/%s/resources", res_root, "{fmu_id}");
         }}
         fmu->component = fmu->instantiateME(
             fmu->instance_name,
