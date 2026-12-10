@@ -27,6 +27,7 @@ from pyfmi_interfaces import (
     ModelDescriptionXmlCodec,
 )
 from pyfmi_interfaces.model_description.document import GENERATION_TOOL
+from pyfmi_interfaces.core.spelling import default_start, format_start
 
 from cs_fmu_packager.guid import derive_guid
 from cs_fmu_packager.models import MappingTable, PackageSpec
@@ -72,20 +73,10 @@ def _initial_for_causality(causality: str) -> str:
 
 
 def _start_value(causality: str, variable_type: str, start):
-    """FMI 2.0 p.53: inputs/parameters carry a start value.
-
-    A Boolean start is spelled ``true``/``false``; the shared codec renders the
-    typed value verbatim, so the FMI text is decided here.
-    """
+    """FMI 2.0 p.53: inputs/parameters carry a start value."""
     if start is None and causality in ("input", "parameter"):
-        start = 0 if variable_type != "String" else ""
-    if variable_type == "Boolean" and start is not None:
-        if isinstance(start, str):
-            enabled = start.strip().lower() == "true"
-        else:
-            enabled = bool(start)
-        return "true" if enabled else "false"
-    return start
+        start = default_start(variable_type)
+    return format_start(variable_type, start)
 
 
 def _annotation_payload(spec: PackageSpec, mapping: MappingTable) -> str:
